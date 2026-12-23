@@ -1,8 +1,8 @@
 # 广汽传祺 ES9 · Home Assistant 车况集成
 
-非官方 Home Assistant 自定义集成：通过「广汽传祺」App 的「爱车」车况接口（`getVehicleStatus/mini`）读取车辆状态。**只读**，不发送任何控制指令。
+非官方 Home Assistant 自定义集成：通过「广汽传祺」App 的车况接口读取车辆状态。**只读**，不发送控制指令。
 
-> ⚠️ 非官方项目，与广汽传祺无关。接口来自 App 抓包，随时可能变动而失效；仅供个人学习/自用，风险自担。
+> 非官方项目，与广汽传祺无关。
 
 ## 实体
 
@@ -14,7 +14,7 @@
 | binary_sensor | 车辆在线、充电枪已插、天窗开启、车门 1–4、车窗 1–4、后备箱、前机舱盖 |
 | device_tracker | 车辆位置（经纬度） |
 
-每 5 分钟轮询一次。凭证失效（30001 / 30018 / 30100）会触发「重新验证」。
+每 5 分钟轮询一次。
 
 ## 安装
 
@@ -28,31 +28,23 @@
 
 添加自定义仓库 `https://github.com/Wll2028/ha-gac-trumpchi`（类别：Integration）→ 安装 → 重启。
 
-## 配置：抓包拿 3 个请求头
+## 配置
 
-集成需要三个 HTTP 请求头的值（等价于登录凭证，**请勿外泄，不要提交到仓库**）：
+在 HA 添加「广汽传祺 ES9」集成：
 
-- `X-Token`
-- `Mobile`（加密串）
-- `UserOneId`（加密串）
+1. 输入「广汽传祺」App 绑定的手机号，提交。
+2. 手机会收到短信验证码，填入 6 位验证码，提交。
+3. 登录成功后自动创建实体。
 
-获取方法（安卓手机）：
-
-1. 手机装 Reqable（VPN 抓包模式），按提示安装 CA 证书：
-   设置 → 安全 → 更多安全设置 → 加密和凭据 → 从存储设备安装 → CA 证书 → 选 `reqable-ca.crt`（装到「用户」凭据即可）。
-2. 打开「广汽传祺」App 登录 → 进入「爱车」页。
-3. 回 Reqable 搜索 `getVehicleStatus`，找到
-   `POST https://vehicle.gacmotor.com/gacmotor-vehicle-app/vehicleCondition/getVehicleStatus/mini`。
-4. 打开这条请求的请求头，复制 `X-Token`、`Mobile`、`UserOneId` 三项，粘贴到 HA 的集成配置里。
-
-> 抓完包后建议关掉 Reqable 的 VPN/代理。凭证过期时集成会提示重新验证，重新抓包粘贴新值即可。
+Token 有效期 7 天，到期前会自动用 refreshToken 续期（refreshToken 也会随之更新并保存）。
+如果 refreshToken 也失效，集成会提示「重新验证」——重新输手机号 + 验证码登录即可。
 
 ## 说明与已知限制
 
-- 接口不校验 `sig` / `api-sign` / 时间戳，只需要上面三个头；请求体是 `{"isObtainCapability":0}`。
+- 使用广汽传祺 App 的短信登录接口；同一账号在别处重新登录会把本集成的登录态顶掉，集成会提示重新验证。
 - 「车辆在家 / 离家」用 `device_tracker` 的经纬度判断，需要先把 HA 的 `zone.home` 坐标设对。
 - 只读：未实现锁车、开空调、充电等远程控制。
-- 测试环境：广汽传祺 App 6.2.4（Android 12 兼容）、车型 ES9；其他传祺车型可能可用，未验证。
+- 测试环境：广汽传祺 App 6.2.4、车型 ES9；其他传祺车型可能可用，未验证。
 
 ## 许可
 
