@@ -1,0 +1,12 @@
+{
+  "domain": "gac_trumpchi",
+  "name": "广汽传祺 ES9",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Wll2028/ha-gac-trumpchi",
+  "issue_tracker": "https://github.com/Wll2028/ha-gac-trumpchi/issues",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}
