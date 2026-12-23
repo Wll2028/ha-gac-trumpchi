@@ -3,31 +3,35 @@
     "step": {
       "user": {
         "title": "广汽传祺 ES9",
-        "description": "粘贴手机抓包请求头里的三项：X-Token、Mobile、UserOneId（在 Reqable 的 getVehicleStatus/mini 请求头里）。",
+        "description": "输入广汽传祺 App 绑定的手机号，点提交后会收到短信验证码。",
         "data": {
-          "x_token": "X-Token",
-          "mobile": "Mobile（加密串）",
-          "user_one_id": "UserOneId（加密串）"
+          "phone": "手机号"
         }
       },
-      "reauth_confirm": {
-        "title": "传祺凭证已失效",
-        "description": "重新抓包，粘贴新的 X-Token / Mobile / UserOneId。",
+      "reconfigure": {
+        "title": "重新登录广汽传祺 ES9",
+        "description": "输入广汽传祺 App 绑定的手机号，点提交后会收到短信验证码。",
         "data": {
-          "x_token": "X-Token",
-          "mobile": "Mobile（加密串）",
-          "user_one_id": "UserOneId（加密串）"
+          "phone": "手机号"
+        }
+      },
+      "code": {
+        "title": "输入验证码",
+        "description": "验证码已发送到 {phone}，请输入短信里的 6 位验证码。",
+        "data": {
+          "code": "短信验证码"
         }
       }
     },
     "error": {
-      "invalid_auth": "凭证无效或已过期，请重新抓包",
-      "cannot_connect": "连不上传祺接口",
-      "unknown": "传祺接口返回未知错误"
+      "invalid_phone": "手机号格式不对",
+      "sms_failed": "发送验证码失败（手机号不对或操作太频繁），请稍后再试",
+      "invalid_code": "验证码错误或已过期"
     },
     "abort": {
-      "already_configured": "该车辆已经在使用了",
-      "reauth_successful": "已更新凭证"
+      "already_configured": "这个账号已经配置过了",
+      "reauth_successful": "已重新登录",
+      "reconfigure_successful": "已重新登录"
     }
   }
 }
